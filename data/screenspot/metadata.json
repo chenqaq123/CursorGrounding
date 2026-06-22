@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "image": "sample_1_icon.png",
+    "instruction": "close",
+    "data_type": "icon",
+    "data_source": "windows",
+    "bbox_norm": [
+      0.9479166666666666,
+      0.14444444444444443,
+      0.99375,
+      0.2074074074074074
+    ],
+    "width": 960,
+    "height": 540,
+    "bbox_px": [
+      910,
+      78,
+      954,
+      112
+    ]
+  },
+  {
+    "id": 2,
+    "image": "sample_2_text.png",
+    "instruction": "play the solitaire collection",
+    "data_type": "text",
+    "data_source": "windows",
+    "bbox_norm": [
+      0.134375,
+      0.1287037037037037,
+      0.8635416666666667,
+      0.3435185185185185
+    ],
+    "width": 1920,
+    "height": 1080,
+    "bbox_px": [
+      258,
+      139,
+      1658,
+      371
+    ]
+  }
+]

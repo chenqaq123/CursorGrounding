@@ -1,0 +1,9 @@
+.venv/
+outputs/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# 大截图：可由 scripts/fetch_*.py 重抓，仅保留 metadata.json
+data/**/*.png

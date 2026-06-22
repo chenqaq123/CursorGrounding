@@ -1,0 +1,653 @@
+[
+  {
+    "id": 1,
+    "image": "001_text.png",
+    "instruction": "select ellipse tool",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2618,
+      193,
+      2790,
+      221
+    ],
+    "target_wh": [
+      172,
+      28
+    ]
+  },
+  {
+    "id": 2,
+    "image": "002_text.png",
+    "instruction": "group the selected contents",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2802,
+      623,
+      2868,
+      649
+    ],
+    "target_wh": [
+      66,
+      26
+    ]
+  },
+  {
+    "id": 3,
+    "image": "003_text.png",
+    "instruction": "don't use compression",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      3632,
+      639,
+      3758,
+      662
+    ],
+    "target_wh": [
+      126,
+      23
+    ]
+  },
+  {
+    "id": 4,
+    "image": "004_icon.png",
+    "instruction": "erase the flashlight area in my drawing",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2828,
+      502,
+      2850,
+      522
+    ],
+    "target_wh": [
+      22,
+      20
+    ]
+  },
+  {
+    "id": 5,
+    "image": "005_icon.png",
+    "instruction": "unite the selected paths",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      3890,
+      733,
+      3918,
+      755
+    ],
+    "target_wh": [
+      28,
+      22
+    ]
+  },
+  {
+    "id": 6,
+    "image": "006_icon.png",
+    "instruction": "Increase artboard number to 2",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4256,
+      553,
+      4286,
+      568
+    ],
+    "target_wh": [
+      30,
+      15
+    ]
+  },
+  {
+    "id": 7,
+    "image": "007_icon.png",
+    "instruction": "select gradient tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2572,
+      317,
+      2606,
+      338
+    ],
+    "target_wh": [
+      34,
+      21
+    ]
+  },
+  {
+    "id": 8,
+    "image": "008_icon.png",
+    "instruction": "collapse the right panels",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      5058,
+      29,
+      5078,
+      43
+    ],
+    "target_wh": [
+      20,
+      14
+    ]
+  },
+  {
+    "id": 9,
+    "image": "009_icon.png",
+    "instruction": "Change orientation to landscape",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4216,
+      551,
+      4256,
+      584
+    ],
+    "target_wh": [
+      40,
+      33
+    ]
+  },
+  {
+    "id": 10,
+    "image": "010_text.png",
+    "instruction": "Open Window menu",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2928,
+      0,
+      2988,
+      26
+    ],
+    "target_wh": [
+      60,
+      26
+    ]
+  },
+  {
+    "id": 11,
+    "image": "011_text.png",
+    "instruction": "Select RGB Color Mode",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4082,
+      814,
+      4334,
+      845
+    ],
+    "target_wh": [
+      252,
+      31
+    ]
+  },
+  {
+    "id": 12,
+    "image": "012_text.png",
+    "instruction": "create a new file in AI",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2576,
+      127,
+      2662,
+      167
+    ],
+    "target_wh": [
+      86,
+      40
+    ]
+  },
+  {
+    "id": 13,
+    "image": "013_icon.png",
+    "instruction": "select the eraser tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2578,
+      267,
+      2614,
+      294
+    ],
+    "target_wh": [
+      36,
+      27
+    ]
+  },
+  {
+    "id": 14,
+    "image": "014_text.png",
+    "instruction": "mirror the selection",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      3020,
+      699,
+      3148,
+      721
+    ],
+    "target_wh": [
+      128,
+      22
+    ]
+  },
+  {
+    "id": 15,
+    "image": "015_icon.png",
+    "instruction": "More options for rectangle transform",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      5032,
+      760,
+      5070,
+      776
+    ],
+    "target_wh": [
+      38,
+      16
+    ]
+  },
+  {
+    "id": 16,
+    "image": "016_text.png",
+    "instruction": "Open layer pannel",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4926,
+      43,
+      4986,
+      67
+    ],
+    "target_wh": [
+      60,
+      24
+    ]
+  },
+  {
+    "id": 17,
+    "image": "017_icon.png",
+    "instruction": "hide the cat layer",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4826,
+      728,
+      4848,
+      742
+    ],
+    "target_wh": [
+      22,
+      14
+    ]
+  },
+  {
+    "id": 18,
+    "image": "018_icon.png",
+    "instruction": "Change foreground color",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2560,
+      516,
+      2582,
+      540
+    ],
+    "target_wh": [
+      22,
+      24
+    ]
+  },
+  {
+    "id": 19,
+    "image": "019_icon.png",
+    "instruction": "Select Blend Tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2564,
+      411,
+      2618,
+      435
+    ],
+    "target_wh": [
+      54,
+      24
+    ]
+  },
+  {
+    "id": 20,
+    "image": "020_text.png",
+    "instruction": "check out the properties panel of the selected text",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4826,
+      637,
+      4884,
+      658
+    ],
+    "target_wh": [
+      58,
+      21
+    ]
+  },
+  {
+    "id": 21,
+    "image": "021_icon.png",
+    "instruction": "lock the last layer",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4852,
+      725,
+      4868,
+      745
+    ],
+    "target_wh": [
+      16,
+      20
+    ]
+  },
+  {
+    "id": 22,
+    "image": "022_icon.png",
+    "instruction": "hide the whole layer group",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4828,
+      706,
+      4850,
+      720
+    ],
+    "target_wh": [
+      22,
+      14
+    ]
+  },
+  {
+    "id": 23,
+    "image": "023_icon.png",
+    "instruction": "align the text to the center",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4854,
+      1188,
+      4882,
+      1206
+    ],
+    "target_wh": [
+      28,
+      18
+    ]
+  },
+  {
+    "id": 24,
+    "image": "024_text.png",
+    "instruction": "star tool",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2622,
+      244,
+      2784,
+      267
+    ],
+    "target_wh": [
+      162,
+      23
+    ]
+  },
+  {
+    "id": 25,
+    "image": "025_text.png",
+    "instruction": "Open Color Panel",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2932,
+      416,
+      3266,
+      433
+    ],
+    "target_wh": [
+      334,
+      17
+    ]
+  },
+  {
+    "id": 26,
+    "image": "026_icon.png",
+    "instruction": "Left top corner type",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      4836,
+      845,
+      4862,
+      869
+    ],
+    "target_wh": [
+      26,
+      24
+    ]
+  },
+  {
+    "id": 27,
+    "image": "027_icon.png",
+    "instruction": "color picker tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2574,
+      366,
+      2614,
+      388
+    ],
+    "target_wh": [
+      40,
+      22
+    ]
+  },
+  {
+    "id": 28,
+    "image": "028_text.png",
+    "instruction": "mirror the selection",
+    "data_type": "text",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      3020,
+      698,
+      3158,
+      720
+    ],
+    "target_wh": [
+      138,
+      22
+    ]
+  },
+  {
+    "id": 29,
+    "image": "029_icon.png",
+    "instruction": "Use Rectangle Tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2560,
+      158,
+      2600,
+      183
+    ],
+    "target_wh": [
+      40,
+      25
+    ]
+  },
+  {
+    "id": 30,
+    "image": "030_icon.png",
+    "instruction": "Select Pen tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2570,
+      122,
+      2616,
+      150
+    ],
+    "target_wh": [
+      46,
+      28
+    ]
+  },
+  {
+    "id": 31,
+    "image": "031_icon.png",
+    "instruction": "select text tool",
+    "data_type": "icon",
+    "data_source": "illustrator",
+    "platform": "windows",
+    "group": "Creative",
+    "width": 5120,
+    "height": 1440,
+    "bbox_px": [
+      2578,
+      220,
+      2612,
+      242
+    ],
+    "target_wh": [
+      34,
+      22
+    ]
+  }
+]
