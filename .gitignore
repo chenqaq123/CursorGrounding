@@ -7,3 +7,6 @@ __pycache__/
 
 # 大截图：可由 scripts/fetch_*.py 重抓，仅保留 metadata.json
 data/**/*.png
+
+# 生成的 SFT 训练数据（可由 src/train 重生成）
+data/sft/
