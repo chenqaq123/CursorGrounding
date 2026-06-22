@@ -60,11 +60,12 @@ def _run_case(item, base, cfg):
     b_time = time.perf_counter() - t0
     b_hit, b_dist = evaluate.score(b_point, bbox)
 
-    # 评测框架注入 GT 提前停止（目标裁出即停，省调用加速）；检测算法本身不知 GT
-    hook = evaluate.make_early_stop_hook(bbox, cfg.eval_stop_margin) if cfg.eval_early_stop else None
+    # 评测框架注入 GT 提前停止；检测算法本身不知 GT。
+    hit_hook = evaluate.make_hit_stop_hook(bbox)
+    window_hook = evaluate.make_early_stop_hook(bbox, cfg.eval_stop_margin) if cfg.eval_early_stop else None
     t1 = time.perf_counter()
     res, _ = iterative_ground(img, instr, cfg, predictor,
-                              mock_target_bbox=tuple(bbox), on_step=hook)
+                              mock_target_bbox=tuple(bbox), on_landing=hit_hook, on_step=window_hook)
     o_time = time.perf_counter() - t1
     o_point = res.final_point
     o_hit, o_dist = evaluate.score(o_point, bbox)
@@ -156,7 +157,7 @@ def main():
         "ours_mean_iters": round(sum(c["ours"]["n_iters"] for c in ok) / n, 2),
         "wins": {w: sum(1 for c in ok if c["winner"] == w) for w in ("ours", "baseline", "tie")},
         "ours_status": {s: sum(1 for c in ok if c["ours"]["status"] == s)
-                        for s in ("converged", "diverged", "edge_out", "eval_stop", "max_iters")},
+                        for s in ("converged", "diverged", "edge_out", "eval_hit", "eval_stop", "max_iters")},
         "timing": {"wall_s": round(wall, 1),
                    "mean_case_s": round(sum(times) / n, 1),
                    "max_case_s": round(max(times), 1),

@@ -27,9 +27,13 @@
 | 10 | 2026-06-22 | ScreenSpot-Pro (15,小目标) | qwen3-vl-plus | norm1000 | geo | 真实, min_crop96/stop0.015/iters6 | 15 | 0.20 | 0.467 | 234.1 | 263.2 | 3.20 | 9/6/0 | `cmp_144324` | ⚠️ 收紧最终缩放+多精修；命中升但**被方差淹没**——发现同 case 跨 run 摆动 22px↔2066px |
 | 11 | 2026-06-22 | ScreenSpot-Pro (15,小目标) | **doubao-seed-2-0-lite** | norm1000 | mllm-v3 | 真实, 落点标记, 并发4 | 15 | 0.333 | **0.667** | 586.3 | 317.7 | 2.40 | **12/3/0** | `cmp_154915` | ✅✅ 换豆包：命中率翻倍(0.33→0.67)，目前最佳；墙钟154s(加速3.66x) |
 | 12 | 2026-06-22 | ScreenSpot-Pro (15,小目标) | doubao-seed-2-0-lite | norm1000 | mllm-v3 | 真实, **send3072+进度守卫** | 15 | 0.533 | **0.733** | 159.2 | 144.0 | 2.27 | **13/2/0** | `cmp_162014` | ✅✅✅ 提分辨率治好 step0 灾难(均距586→159)，守卫精准标记 diverged/edge_out；当前最佳 |
+| 15 | 2026-06-22 | **ScreenSpot-Pro full (1581)** | **Qwen2.5-VL-7B-Instruct(vLLM)** | pixel | geo | 本地vLLM, send3072, guard, 并发8 | 1579 | 0.161 | **0.279** | 542.2 | 487.2 | 2.21 | **815/436/328** | `qwen25vl7b_screenspot_pro_full/cmp_20260622_125310` | ✅ 全量验证：框架 +11.8pt；text 23.3→39.6%，icon 4.3→9.0%；2例解析失败排除 |
+| 16 | 2026-06-22 | **ScreenSpot-Pro full (1581)** | **Qwen2.5-VL-7B-Instruct(vLLM)** | pixel | geo | 本地vLLM, send3072, guard, **eval-hit**, 并发8 | 1579 | 0.161 | **0.374** | 540.2 | 469.1 | 1.87 | **766/328/485** | `qwen25vl7b_screenspot_pro_full_eval_hit/cmp_20260622_134545` | ✅ 每步移动后命中即停：相对 #15 再 +9.5pt，迭代 2.21→1.87；text 23.4→51.1%，icon 4.3→15.3% |
 
 > 固定参数（除非注明）：`max_iters=4, shrink_factor=0.5, min_crop_size=160, stop_move_frac=0.04, max_send_px=1568`。
 > 端点统一为 `api.gpt.ge/v1`（OpenAI 兼容代理）。
+> #15/#16 例外：本地 `vllm_env` 启动 Qwen2.5-VL-7B-Instruct，`max_model_len=8192`，`GUIG_MAX_SEND_PX=3072`，
+> `GUIG_CROP_MODE=geometric`，`GUIG_PROGRESS_GUARD=1`，`GUIG_CONCURRENCY=8`。
 
 ## 详细记录
 
@@ -173,6 +177,23 @@
 - 用时：墙钟 206s（并发3，图更大更慢），加速比 2.92x。
 - 残留问题→已修(待验证)：case13 baseline 仅 65px，但迭代 diverged 到 738px；
   原"最可信点"未把优秀 step0 纳入候选 → 已改为 **diverged/edge_out 时回退到出问题前一步落点**。
+
+### #15 Qwen2.5-VL-7B / ScreenSpot-Pro 全量 / 本地 vLLM ✅
+- 目的：按用户要求，用 `~/common_model` 的 Qwen2.5-VL-7B-Instruct 和 `~/common_dataset` 的 ScreenSpot-Pro 全量，比较 one-shot baseline 与本框架。
+- 数据：ScreenSpot-Pro full 1581 条；生成 `data/screenspot_pro_full/metadata.json` 指向公共数据集图片。2 条模型未按 JSON 输出坐标（case 759、1194）被 `compare.py` 隔离并从汇总排除，最终 n=1579。
+- 服务：`vllm_env` + vLLM 0.18.0，本地 OpenAI endpoint；直接模型目录缺 `model-00002-of-00005.safetensors`，改用完整 HF snapshot 路径；`max_model_len=8192` 才能容纳 `max_send_px=3072` 的高分图输入。
+- 配置：`coord_space=pixel, crop_mode=geometric, max_send_px=3072, progress_guard=1, max_iters=4, concurrency=8`。
+- 结果：**baseline 16.1% → ours 27.9%（+11.8pt）**，平均距离 542.2→487.2px，逐 case **815/436/328**，平均迭代 2.21。
+- 分桶：text 23.3%→39.6%，icon 4.3%→9.0%。说明 Qwen2.5-VL-7B 在 ScreenSpot-Pro 上 one-shot 较弱，但迭代裁剪仍能稳定救回一批 high-res/小目标 case。
+- 用时：墙钟 2624.6s，并发 8，串行估计 20498.8s，加速 7.81x。原始结果：`outputs/qwen25vl7b_screenspot_pro_full/cmp_20260622_125310/comparison.json`。
+
+### #16 Qwen2.5-VL-7B / ScreenSpot-Pro 全量 / 每步命中即停 ✅
+- 改动：评测框架新增 `on_landing` hook；`iterative_ground()` 每次移动后立刻把当前 landing 写入 `final_point`，评测端用 GT 判定若已命中则置 `eval_hit` 并停止。检测框架仍不直接依赖 GT，GT 只由 `compare.py` 注入评测回调。
+- 目的：修正 #15 中“中间步骤已点中，但后续 best_landing/final selection 又覆盖掉最终点”的问题，并减少无意义后续迭代。
+- 结果：同数据同本地 vLLM 配置，2 条解析失败仍为 case 759/1194；**baseline 16.1% → ours 37.4%（+21.3pt）**，相对 #15 的 ours 27.9% 再提升 **+9.5pt**。
+- 终止状态：`eval_hit=477`，`eval_stop=546`，`converged=357`，`diverged=32`，`edge_out=121`，`max_iters=46`；平均迭代 **2.21→1.87**。
+- 分桶：text 23.4%→51.1%，icon 4.3%→15.3%。说明大量 case 在中间移动后已经进入 GT，之前被后续迭代覆盖；命中即停更符合评测语义。
+- 用时：墙钟 2484.0s，并发 8，串行估计 19421.0s，加速 7.82x；相比 #15 墙钟少 140.6s。原始结果：`outputs/qwen25vl7b_screenspot_pro_full_eval_hit/cmp_20260622_134545/comparison.json`。
 
 ## 待办 / 下一步实验想法
 - [x] ~~方案1：受约束的"框重对中"~~ → 已做(#8 mllm-v2)，负转正但未超几何

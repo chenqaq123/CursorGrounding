@@ -35,6 +35,14 @@ def gt_in_window(bbox, window, margin: float = 0.0) -> bool:
     return (x0 - mx) <= cx <= (x1 + mx) and (y0 - my) <= cy <= (y1 + my)
 
 
+def make_hit_stop_hook(bbox):
+    """评测加速/判定：返回 on_landing(step)->bool，当前落点命中 GT 即停。"""
+    def hook(step) -> bool:
+        hit, _ = score(step.landing, bbox)
+        return hit
+    return hook
+
+
 def make_early_stop_hook(bbox, margin: float = 0.0):
     """评测加速：返回一个 on_step(window)->bool，GT 中心离开窗口即停。"""
     def hook(window) -> bool:

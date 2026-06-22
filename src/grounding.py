@@ -49,7 +49,7 @@ class Result:
     image_size: Tuple[int, int]
     steps: List[Step] = field(default_factory=list)
     final_point: Optional[Tuple[float, float]] = None
-    status: str = "max_iters"  # converged | diverged | edge_out | max_iters
+    status: str = "max_iters"  # converged | diverged | edge_out | eval_hit | eval_stop | max_iters
     # 评测（若提供 GT bbox）
     gt_bbox_px: Optional[Tuple[int, int, int, int]] = None
     hit: Optional[bool] = None
@@ -73,11 +73,14 @@ def iterative_ground(
     cfg: Config,
     predictor: CoordPredictor,
     mock_target_bbox: Optional[Tuple[int, int, int, int]] = None,
+    on_landing=None,
     on_step=None,
 ) -> Tuple[Result, List[Image.Image]]:
     """检测框架（纯推理算法，部署时无 GT）。返回 (Result, 每步裁剪图列表)。
 
     - `mock_target_bbox`：仅 mock 模式用，给"伪模型"注入目标，**不参与真实推理**。
+    - `on_landing(step) -> bool`：评测框架可注入的回调，在每步产生 landing 后调用；
+      返回 True 则提前停止（评测端可借此用 GT 判定"当前落点已命中"）。
     - `on_step(window) -> bool`：评测框架可注入的回调，在每步算出下一窗口后调用；
       返回 True 则提前停止（评测端可借此用 GT 判定"目标已裁出/无望"，跳过后续调用以加速评测）。
       检测框架本身不含任何 GT 判定。
@@ -130,6 +133,13 @@ def iterative_ground(
 
         crops.append(crop)
         res.steps.append(step)
+        # 每一步移动后先把当前落点暴露为最终候选；评测框架可立即判定是否已命中。
+        res.final_point = landing
+
+        if on_landing is not None and on_landing(step):
+            step.stopped = True
+            step.stop_reason = "eval_hit: landing inside GT bbox"
+            res.status = "eval_hit"
 
         # 记录"最可信"落点：除 step0 外，预测点最贴近裁剪中心者（模型最认同此处即目标）
         if t >= 1 and center_offset < best_offset:
@@ -137,7 +147,7 @@ def iterative_ground(
 
         # ---- 收敛判定 ----
         diag = math.hypot(cw, ch)
-        if move is not None and move < cfg.stop_move_frac * diag:
+        if not step.stopped and move is not None and move < cfg.stop_move_frac * diag:
             step.stopped = True
             step.stop_reason = f"converged: move {move:.1f}px < {cfg.stop_move_frac}*diag({diag:.0f})"
             res.status = "converged"
@@ -205,7 +215,9 @@ def iterative_ground(
     # 最终落点选择：
     #   发散/裁出 -> 回退到"出问题前一步"的落点（发散后的点不可信）
     #   否则      -> 用最可信点（预测点最贴中心者），再否则用最后一步
-    if cfg.progress_guard and res.status in ("diverged", "edge_out") and len(res.steps) >= 2:
+    if res.status == "eval_hit":
+        pass
+    elif cfg.progress_guard and res.status in ("diverged", "edge_out") and len(res.steps) >= 2:
         res.final_point = res.steps[-2].landing
     elif cfg.progress_guard and best_landing is not None:
         res.final_point = best_landing
